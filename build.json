@@ -1,0 +1,28 @@
+{
+  "container": "ubuntu-20.04",
+  "distro": "qcom-ci",
+  "envsetup": "poky/oe-init-build-env",
+  "machine": "qcom-ci-arm64",
+  "sources": {
+    "git_trees": [
+      {
+        "url": "https://git.yoctoproject.org/git/poky",
+        "branch": "master"
+      },
+      {
+        "url": "https://github.com/Linaro/meta-qcom",
+        "branch": "master"
+      },
+      {
+        "url": "https://git.codelinaro.org/linaro/qcomlt/ci/staging/meta-qcom-ci",
+        "branch": "master"
+      }
+    ]
+  },
+  "target": "initramfs-test-image-ci",
+  "bblayers_conf": [
+    "BBLAYERS += \"../meta-qcom/\"",
+    "BBLAYERS += \"../meta-qcom-ci/\""
+  ],
+  "environment": {}
+}
