@@ -27,5 +27,6 @@
   "artifacts": [
     "$DEPLOY_DIR",
     "images"
+  ],
   "environment": {}
 }
