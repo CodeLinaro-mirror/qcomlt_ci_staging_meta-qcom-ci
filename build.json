@@ -24,5 +24,8 @@
     "BBLAYERS += \"../meta-qcom/\"",
     "BBLAYERS += \"../meta-qcom-ci/\""
   ],
+  "artifacts": [
+    "$DEPLOY_DIR",
+    "images"
   "environment": {}
 }
