@@ -32,6 +32,10 @@
     "BBLAYERS += \"../meta-qcom/\"",
     "BBLAYERS += \"../meta-qcom-ci/\""
   ],
+  "local_conf": [
+    "INHERIT:remove = 'rm_work'",
+    "INHERIT:remove = 'create_spdx'"
+  ],
   "artifacts": [],
   "environment": {}
 }
