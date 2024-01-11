@@ -24,10 +24,6 @@
     "BBLAYERS += \"../meta-qcom/\"",
     "BBLAYERS += \"../meta-qcom-ci/\""
   ],
-  "artifacts": [
-    "$DEPLOY_DIR_IMAGE",
-    "$DEPLOY_DIR",
-    "/oe/build/tmp-glibc/deploy/images/"
-  ],
+  "artifacts": [],
   "environment": {}
 }
