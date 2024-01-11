@@ -10,6 +10,10 @@
         "branch": "master"
       },
       {
+        "url": "https://github.com/openembedded/meta-openembedded",
+        "branch": "master"
+      },
+      {
         "url": "https://github.com/Linaro/meta-qcom",
         "branch": "master"
       },
@@ -21,6 +25,10 @@
   },
   "target": "initramfs-test-image-ci",
   "bblayers_conf": [
+    "BBLAYERS += \"../meta-openembedded/meta-oe\"",
+    "BBLAYERS += \"../meta-openembedded/meta-multimedia\"",
+    "BBLAYERS += \"../meta-openembedded/meta-networking\"",
+    "BBLAYERS += \"../meta-openembedded/meta-python\"",
     "BBLAYERS += \"../meta-qcom/\"",
     "BBLAYERS += \"../meta-qcom-ci/\""
   ],
