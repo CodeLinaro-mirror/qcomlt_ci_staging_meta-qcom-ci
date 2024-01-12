@@ -33,7 +33,7 @@
     "BBLAYERS += \"../meta-qcom-ci/\""
   ],
   "local_conf": [
-    "INHERIT:remove = 'rm_work'",
+    "INHERIT:remove = 'rm_work'"
   ],
   "artifacts": [],
   "environment": {}
