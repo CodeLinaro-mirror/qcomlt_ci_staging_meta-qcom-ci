@@ -9,3 +9,6 @@ PACKAGE_INSTALL += " \
 	sysbench \
 	testsuite \
 "
+
+# Remove until it fails in create-spdx
+PACKAGE_INSTALL:remove = "read-edid"
