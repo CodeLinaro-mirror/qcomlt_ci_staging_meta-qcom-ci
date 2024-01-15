@@ -7,4 +7,6 @@ sleep 10
 # Terminates CDBA
 echo "Requesting Power Off"
 sleep 1
-do echo -n "~~~~~~~~~~~~~~~~~~~~";
+echo "~~~~~~~~~~~~~~~~~~~~";
+sleep 1
+echo "~~~~~~~~~~~~~~~~~~~~";
