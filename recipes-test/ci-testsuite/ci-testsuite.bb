@@ -4,8 +4,8 @@ LIC_FILES_CHKSUM = "file://${WORKDIR}/git/LICENSE;md5=3b83ef96387f14655fc854ddc3
 
 inherit systemd
 
-SRC_URI = "git://git.codelinaro.org/linaro/qcomlt/ci/staging/ci-testsuite.git;protocol=https;branch=master"
-SRCREV = "0ecc5c1f3f9bff07f783d074c84a529b493701b2"
+SRC_URI = "git://git.codelinaro.org/linaro/qcomlt/ci/staging/ci-testsuite.git;protocol=https;branch=system-shutdown-hook"
+SRCREV = "473e996974cfabd24dc6c788175975c679b297fa"
 
 S = "${WORKDIR}/git"
 
@@ -21,3 +21,5 @@ do_install () {
 
 do_configure () {
 }
+
+FILES:${PN} += "/usr/lib/systemd/system-shutdown"
