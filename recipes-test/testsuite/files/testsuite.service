@@ -1,9 +1,0 @@
-[Unit]
-Description=CI Testsuite
-After=multi-user.target
-
-[Service]
-ExecStart=/usr/bin/testsuite.sh
-
-[Install]
-WantedBy=multi-user.target

@@ -7,7 +7,7 @@ PACKAGE_INSTALL += " \
 	rmtfs \
 	tqftpserv \
 	sysbench \
-	testsuite \
+	ci-testsuite \
 "
 
 # Remove until it fails in create-spdx
