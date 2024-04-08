@@ -19,7 +19,7 @@
       },
       {
         "url": "https://git.codelinaro.org/linaro/qcomlt/ci/staging/meta-qcom-ci",
-        "branch": "master"
+        "branch": "CI_COMMIT_REF_NAME"
       }
     ]
   },

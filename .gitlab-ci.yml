@@ -8,6 +8,7 @@ build:
     - apt install -y --no-install-recommends python3-setuptools python3-pip jq curl wget
     - python3 -m pip install --upgrade tuxsuite
     - mkdir parameters
+    - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.json.in > build.json
 
   # Run the build & wait
   script:
@@ -16,14 +17,16 @@ build:
   # Get the build artifacts and push them to package registry
   after_script:
       |
-      URL=$(cat output.json | jq -r '.download_url')
-      curl --silent "${URL}/images/qcom-ci-arm64/?export=json" --output images.json
-      for f in $(cat images.json | jq -r '.files[].Url'); do
-        FILENAME=$(basename ${f})
-        wget -q ${f} -O ${FILENAME}
-        curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/qcom-ci-arm64/${CI_PIPELINE_ID}/${FILENAME}"
-        rm ${FILENAME}
-      done
+      if [ "$CI_COMMIT_REF_NAME" == "master" ]; then
+        URL=$(cat output.json | jq -r '.download_url')
+        curl --silent "${URL}/images/qcom-ci-arm64/?export=json" --output images.json
+        for f in $(cat images.json | jq -r '.files[].Url'); do
+          FILENAME=$(basename ${f})
+          wget -q ${f} -O ${FILENAME}
+          curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/qcom-ci-arm64/${CI_PIPELINE_ID}/${FILENAME}"
+          rm ${FILENAME}
+        done
+      fi
 
   artifacts:
     when: always
