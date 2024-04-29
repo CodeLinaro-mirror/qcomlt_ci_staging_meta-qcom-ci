@@ -5,14 +5,13 @@ build:
   before_script:
     - export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
     - apt update
-    - apt install -y --no-install-recommends python3-setuptools python3-pip jq curl wget
-    - python3 -m pip install --upgrade tuxsuite
+    - apt install -y --no-install-recommends python3-setuptools pipx jq curl wget
     - mkdir parameters
     - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.json.in > build.json
 
   # Run the build & wait
   script:
-    - tuxsuite bake submit -o parameters --download --json-out output.json build.json
+    - pipx run tuxsuite bake submit -o parameters --download --json-out output.json build.json
 
   # Get the build artifacts and push them to package registry
   after_script:
