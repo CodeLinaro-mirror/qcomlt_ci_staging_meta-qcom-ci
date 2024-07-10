@@ -23,5 +23,5 @@ do_configure () {
 }
 
 # Kselftest runtime dependencies
-RDEPENDS:${PN} += "bash iproute2 python3 perl"
+RDEPENDS:${PN} += "bash iproute2 python3-core perl perl-module-io-handle"
 FILES:${PN} += "/usr/lib/systemd/system-shutdown"
