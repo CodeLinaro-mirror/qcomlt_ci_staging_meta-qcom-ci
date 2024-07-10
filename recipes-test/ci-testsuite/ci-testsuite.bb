@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://${WORKDIR}/git/LICENSE;md5=3b83ef96387f14655fc854ddc3
 inherit systemd
 
 SRC_URI = "git://git.codelinaro.org/linaro/qcomlt/ci/staging/ci-testsuite.git;protocol=https;branch=kselftest"
-SRCREV = "f042ddbc7f29bd0ea7d26c6989e3f4dc77a4a844"
+SRCREV = "9b97c71aba7c137f13cfd3fc39b1147f7240302e"
 
 S = "${WORKDIR}/git"
 
@@ -23,5 +23,5 @@ do_configure () {
 }
 
 # Kselftest runtime dependencies
-RDEPENDS_${PN} += "bash iproute2 python3 perl"
+RDEPENDS:${PN} += "bash iproute2 python3 perl"
 FILES:${PN} += "/usr/lib/systemd/system-shutdown"
