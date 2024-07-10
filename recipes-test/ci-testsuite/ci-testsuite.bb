@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://${WORKDIR}/git/LICENSE;md5=3b83ef96387f14655fc854ddc3
 inherit systemd
 
 SRC_URI = "git://git.codelinaro.org/linaro/qcomlt/ci/staging/ci-testsuite.git;protocol=https;branch=kselftest"
-SRCREV = "9b97c71aba7c137f13cfd3fc39b1147f7240302e"
+SRCREV = "77658fb57e1d0b18a5797fd9b08bd4db90386f8a"
 
 S = "${WORKDIR}/git"
 
