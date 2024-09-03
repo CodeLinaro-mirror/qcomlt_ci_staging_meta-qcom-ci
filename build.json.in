@@ -33,7 +33,15 @@
     "BBLAYERS += \"../meta-qcom-ci/\""
   ],
   "local_conf": [
-    "INHERIT:remove = 'rm_work'"
+    "INHERIT:remove = 'rm_work'",
+    "INHERIT:remove = 'buildhistory'",
+    "PACKAGECONFIG:remove:pn-bluez5 = 'obex-profiles'",
+    "PACKAGECONFIG:remove:pn-libical = 'icu'",
+    "PACKAGECONFIG:remove:pn-lmsensors = 'sensord'",
+    "PACKAGECONFIG:remove:pn-rrdtool = 'graph'",
+    "PACKAGECONFIG:remove:pn-harfbuzz = 'icu'",
+    "SKIP_RECIPE[libical] = 'Disable for space purposes'",
+    "SKIP_RECIPE[icu] = 'Disable for space purposes'"
   ],
   "artifacts": [],
   "environment": {}
