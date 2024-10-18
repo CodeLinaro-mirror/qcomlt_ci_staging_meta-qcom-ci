@@ -2,7 +2,7 @@
   "container": "ubuntu-20.04",
   "distro": "qcom-ci",
   "envsetup": "poky/oe-init-build-env",
-  "machine": "qcom-ci-arm64",
+  "machine": "MACHINE",
   "sources": {
     "git_trees": [
       {
