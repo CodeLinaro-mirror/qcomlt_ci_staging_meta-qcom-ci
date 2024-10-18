@@ -1,4 +1,4 @@
-build:
+.build:
   image: ubuntu:latest
 
   # Prepare requirements for tuxsuite and jq
@@ -7,7 +7,8 @@ build:
     - apt update
     - apt install -y --no-install-recommends python3-setuptools pipx jq curl wget
     - mkdir parameters
-    - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.json.in > build.json
+    - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.json.in > _build.json
+    - sed "s/MACHINE/$MACHINE/" _build.json > build.json
 
   # Run the build & wait
   script:
@@ -18,11 +19,11 @@ build:
       |
       if [ "$CI_COMMIT_REF_NAME" == "master" ]; then
         URL=$(cat output.json | jq -r '.download_url')
-        curl --silent "${URL}/images/qcom-ci-arm64/?export=json" --output images.json
+        curl --silent "${URL}/images/${MACHINE}/?export=json" --output images.json
         for f in $(cat images.json | jq -r '.files[].Url'); do
           FILENAME=$(basename ${f})
           wget -q ${f} -O ${FILENAME}
-          curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/qcom-ci-arm64/${CI_PIPELINE_ID}/${FILENAME}"
+          curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${MACHINE}/${CI_PIPELINE_ID}/${FILENAME}"
           rm ${FILENAME}
         done
       fi
@@ -32,3 +33,15 @@ build:
     paths:
       - output.json
       - parameters/
+
+build-qcom-ci-arm:
+  extends:
+    - .build
+  variables:
+    MACHINE: qcom-ci-arm
+
+build-qcom-ci-arm64:
+  extends:
+    - .build
+  variables:
+    MACHINE: qcom-ci-arm64
