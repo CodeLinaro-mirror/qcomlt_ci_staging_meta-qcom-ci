@@ -41,7 +41,8 @@
     "PACKAGECONFIG:remove:pn-rrdtool = 'graph'",
     "PACKAGECONFIG:remove:pn-harfbuzz = 'icu'",
     "SKIP_RECIPE[libical] = 'Disable for space purposes'",
-    "SKIP_RECIPE[icu] = 'Disable for space purposes'"
+    "SKIP_RECIPE[icu] = 'Disable for space purposes'",
+    "INITRAMFS_MAXSIZE = '163840'"
   ],
   "artifacts": [],
   "environment": {}
