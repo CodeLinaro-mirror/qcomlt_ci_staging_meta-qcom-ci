@@ -7,6 +7,7 @@ PACKAGE_INSTALL += " \
 	rmtfs \
 	tqftpserv \
 	sysbench \
+	util-linux \
 	ci-testsuite \
 "
 
