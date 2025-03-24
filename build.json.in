@@ -44,6 +44,5 @@
     "SKIP_RECIPE[icu] = 'Disable for space purposes'",
     "INITRAMFS_MAXSIZE = '163840'"
   ],
-  "artifacts": [],
   "environment": {}
 }
