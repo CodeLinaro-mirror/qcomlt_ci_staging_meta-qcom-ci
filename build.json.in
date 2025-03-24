@@ -1,5 +1,5 @@
 {
-  "container": "ubuntu-20.04",
+  "container": "ubuntu-22.04",
   "distro": "qcom-ci",
   "envsetup": "poky/oe-init-build-env",
   "machine": "MACHINE",
