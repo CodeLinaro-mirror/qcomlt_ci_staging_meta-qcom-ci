@@ -1,0 +1,33 @@
+---
+container: ubuntu-20.04
+distro: qcom-ci
+envsetup: poky/oe-init-build-env
+machine: MACHINE
+sources:
+  git_trees:
+    - url: "http://git.yoctoproject.org/git/poky"
+      branch: master
+    - url: "https://github.com/openembedded/meta-openembedded"
+      branch: master
+    - url: "https://github.com/Linaro/meta-qcom"
+      branch: master
+    - url: "https://git.codelinaro.org/linaro/qcomlt/ci/staging/meta-qcom-ci"
+      branch: "CI_COMMIT_REF_NAME"
+target: initramfs-test-image-ci
+bblayers_conf:
+  - BBLAYERS += "../meta-openembedded/meta-oe/"
+  - BBLAYERS += "../meta-openembedded/meta-multimedia/"
+  - BBLAYERS += "../meta-openembedded/meta-networking/"
+  - BBLAYERS += "../meta-openembedded/meta-python/"
+  - BBLAYERS += "../meta-qcom/"
+  - BBLAYERS += "../meta-qcom-ci/"
+local_conf:
+  - "INHERIT:remove = 'rm_work'"
+  - "INHERIT:remove = 'buildhistory'"
+  - "PACKAGECONFIG:remove:pn-bluez5 = 'obex-profiles'"
+  - "PACKAGECONFIG:remove:pn-libical = 'icu'"
+  - "PACKAGECONFIG:remove:pn-rrdtool = 'graph'"
+  - "PACKAGECONFIG:remove:pn-harfbuzz = 'icu'"
+  - "SKIP_RECIPE[libical] = 'Disable for space purposes'"
+  - "SKIP_RECIPE[icu] = 'Disable for space purposes'"
+  - "INITRAMFS_MAXSIZE = '163840'"
