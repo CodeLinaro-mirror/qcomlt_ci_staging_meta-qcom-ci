@@ -25,7 +25,7 @@
 
   # Run the build & wait
   script:
-    - pipx run tuxbake --debug --build-definition build.yaml --publish-artifacts output
+    - tuxbake --debug --build-definition build.yaml --publish-artifacts output
 
   # Get the build artifacts and push them to package registry
   after_script:
