@@ -1,5 +1,5 @@
 .build:
-  image: ubuntu-24.04:latest
+  image: ubuntu:24.04
   tags:
     - amd64-runner
 
