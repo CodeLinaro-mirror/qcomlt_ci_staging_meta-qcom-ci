@@ -1,38 +1,42 @@
 .build:
-  image: ubuntu:latest
+  image: cruizba/ubuntu-dind
+  services:
+    - docker:dind
+  before_script:
+    - dockerd -l fatal &
+    - sleep 5
+  tags:
+    - amd64-runner
 
-  # Prepare requirements for tuxsuite and jq
+  variables:
+    KUBERNETES_CPU_REQUEST: 60
+    KUBERNETES_MEMORY_REQUEST: 256G
+    KUBERNETES_EPHEMERAL_STORAGE_REQUEST: 500G
+
   before_script:
     - export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
     - apt update
-    - apt install -y --no-install-recommends python3-setuptools pipx jq curl wget
-    - mkdir parameters
+    - apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree
+    - pip3 install --break-system-packages tuxmake
+    - pip3 install --break-system-packages requests
+    - pip3 install --break-system-packages tuxbake
     - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.yaml.in > _build.yaml
     - sed "s/MACHINE/$MACHINE/" _build.yaml > build.yaml
 
   # Run the build & wait
   script:
-    - pipx run tuxsuite bake submit -o parameters --download --json-out output.json build.yaml
+    - pipx run tuxbake --debug --build-definition build.yaml --publish-artifacts output
 
   # Get the build artifacts and push them to package registry
   after_script:
       |
+      tree output
       if [ "$CI_COMMIT_REF_NAME" == "master" ]; then
-        URL=$(cat output.json | jq -r '.download_url')
-        curl --silent "${URL}/images/${MACHINE}/?export=json" --output images.json
-        for f in $(cat images.json | jq -r '.files[].Url'); do
+        for f in output/*; do
           FILENAME=$(basename ${f})
-          wget -q ${f} -O ${FILENAME}
-          curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${FILENAME} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${MACHINE}/${CI_PIPELINE_ID}/${FILENAME}"
-          rm ${FILENAME}
+          curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${f} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${MACHINE}/${CI_PIPELINE_ID}/${FILENAME}"
         done
       fi
-
-  artifacts:
-    when: always
-    paths:
-      - output.json
-      - parameters/
 
 build-qcom-ci-arm:
   extends:
