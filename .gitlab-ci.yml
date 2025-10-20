@@ -2,9 +2,6 @@
   image: cruizba/ubuntu-dind
   services:
     - docker:dind
-  before_script:
-    - dockerd -l fatal &
-    - sleep 5
   tags:
     - amd64-runner
 
@@ -14,6 +11,8 @@
     KUBERNETES_EPHEMERAL_STORAGE_REQUEST: 500G
 
   before_script:
+    - dockerd -l fatal &
+    - sleep 5
     - export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
     - apt update
     - apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree
