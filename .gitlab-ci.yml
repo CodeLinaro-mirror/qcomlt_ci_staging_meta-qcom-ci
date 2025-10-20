@@ -1,7 +1,5 @@
 .build:
-  image: cruizba/ubuntu-dind
-  services:
-    - docker:dind
+  image: ubuntu-24.04:latest
   tags:
     - amd64-runner
 
@@ -11,8 +9,6 @@
     KUBERNETES_EPHEMERAL_STORAGE_REQUEST: 500G
 
   before_script:
-    - dockerd -l fatal &
-    - sleep 5
     - export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
     - apt update
     - apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree
@@ -21,6 +17,8 @@
     - pip3 install --break-system-packages tuxbake
     - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.yaml.in > _build.yaml
     - sed "s/MACHINE/$MACHINE/" _build.yaml > build.yaml
+    - dockerd -l fatal &
+    - sleep 5
 
   # Run the build & wait
   script:
