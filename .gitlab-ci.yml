@@ -1,5 +1,5 @@
 .build:
-  image: ubuntu:24.04
+  image: tuxbake/ubuntu-24.04
   tags:
     - amd64-runner
 
@@ -12,7 +12,7 @@
     - export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
     - apt update
     - apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree
-    - pip3 install --break-system-packages git+https://gitlab.com/superna9999/tuxmake
+    - pip3 install --break-system-packages git+https://gitlab.com/linaro/tuxmake
     - pip3 install --break-system-packages requests
     - pip3 install --break-system-packages git+https://gitlab.com/linaro/tuxbake
     - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.yaml.in > _build.yaml
