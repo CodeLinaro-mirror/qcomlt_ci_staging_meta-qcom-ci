@@ -46,8 +46,7 @@
   artifacts:
     when: always
     paths:
-      - output/bitbake-environment
-      - output/metadata.json
+      - source/output/bitbake-environment
       - build.yaml
 
 
