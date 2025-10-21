@@ -1,5 +1,5 @@
 .build:
-  image: tuxbake/ubuntu-24.04
+  image: ubuntu:24.04
   tags:
     - amd64-runner
 
@@ -10,8 +10,8 @@
 
   before_script:
     - export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
-    - sudo apt update
-    - sudo apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree
+    - apt update
+    - apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree
     - pip3 install --break-system-packages git+https://gitlab.com/linaro/tuxmake
     - pip3 install --break-system-packages requests
     - pip3 install --break-system-packages git+https://gitlab.com/linaro/tuxbake
@@ -19,10 +19,13 @@
     - sed "s/MACHINE/$MACHINE/" _build.yaml > build.yaml
     - dockerd -l fatal &
     - sleep 5
+    - adduser --disabled-password --shell /bin/bash --gecos "build" builduser
+    - chown -R builduser ${CI_PROJECT_DIR}
+    - chmod -R 777 ${CI_PROJECT_DIR}
 
   # Run the build & wait
   script:
-    - tuxbake --debug --build-definition build.yaml --publish-artifacts output
+    - sudo -H -u builduser tuxbake --debug --build-definition ${CI_PROJECT_DIR}/build.yaml --publish-artifacts ${CI_PROJECT_DIR}/output
 
   # Get the build artifacts and push them to package registry
   after_script:
