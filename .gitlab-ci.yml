@@ -22,6 +22,7 @@
     - adduser --disabled-password --shell /bin/bash --gecos "build" builduser
     - chown -R builduser ${CI_PROJECT_DIR}
     - chmod -R 777 ${CI_PROJECT_DIR}
+    - chmod 666 /var/run/docker.sock
 
   # Run the build & wait
   script:
