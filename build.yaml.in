@@ -5,7 +5,7 @@ envsetup: poky/oe-init-build-env
 machine: MACHINE
 sources:
   git_trees:
-    - url: "http://git.yoctoproject.org/git/poky"
+    - url: "https://github.com/yoctoproject/poky"
       branch: master
     - url: "https://github.com/openembedded/meta-openembedded"
       branch: master
