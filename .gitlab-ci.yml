@@ -29,7 +29,7 @@
 
   # Run the build & wait
   script:
-    - sudo -H -u builduser tuxbake --debug --build-definition ${CI_PROJECT_DIR}/build.yaml --publish-artifacts ${CI_PROJECT_DIR}/output
+    - sudo -H -u builduser tuxbake --debug --build-definition ${CI_PROJECT_DIR}/build.yaml --publish-artifacts output
 
   # Get the build artifacts and push them to package registry
   after_script:
