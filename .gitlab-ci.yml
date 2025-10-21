@@ -11,7 +11,7 @@
   before_script:
     - export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true
     - apt update
-    - apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree
+    - apt install -y --no-install-recommends python3-setuptools python3-pip curl docker.io git repo tree sudo
     - pip3 install --break-system-packages git+https://gitlab.com/linaro/tuxmake
     - pip3 install --break-system-packages requests
     - pip3 install --break-system-packages git+https://gitlab.com/linaro/tuxbake
