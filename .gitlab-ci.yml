@@ -17,11 +17,14 @@
     - pip3 install --break-system-packages git+https://gitlab.com/linaro/tuxbake
     - sed "s/CI_COMMIT_REF_NAME/$CI_COMMIT_REF_NAME/" build.yaml.in > _build.yaml
     - sed "s/MACHINE/$MACHINE/" _build.yaml > build.yaml
+    # Start docker
     - dockerd -l fatal &
     - sleep 5
+    # tuxbake cannot run as root, so create a special user
     - adduser --disabled-password --shell /bin/bash --gecos "build" builduser
     - chown -R builduser ${CI_PROJECT_DIR}
     - chmod -R 777 ${CI_PROJECT_DIR}
+    # Allow this user to speak to docker
     - chmod 666 /var/run/docker.sock
 
   # Run the build & wait
@@ -31,13 +34,21 @@
   # Get the build artifacts and push them to package registry
   after_script:
       |
+      chmod 777 -R ${CI_PROJECT_DIR}/output
       tree output
       if [ "$CI_COMMIT_REF_NAME" == "master" ]; then
-        for f in output/*; do
           FILENAME=$(basename ${f})
           curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${f} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${MACHINE}/${CI_PIPELINE_ID}/${FILENAME}"
         done
       fi
+
+  artifacts:
+    when: always
+    paths:
+      - output/bitbake-environment
+      - output/metadata.json
+      - build.yaml
+
 
 build-qcom-ci-arm:
   extends:
