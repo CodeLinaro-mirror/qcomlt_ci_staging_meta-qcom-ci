@@ -35,9 +35,13 @@
   after_script:
       |
       chmod 777 -R ${CI_PROJECT_DIR}/source/output
-      tree source/output
+      tree ${CI_PROJECT_DIR}/source/output/images
       if [ "$CI_COMMIT_REF_NAME" == "master" ]; then
         for f in ${CI_PROJECT_DIR}/source/output/images/${MACHINE}/*; do
+          # Skip symlinks
+          if [ -L ${f} ]; then
+            continue
+          fi
           FILENAME=$(basename ${f})
           curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file ${f} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${MACHINE}/${CI_PIPELINE_ID}/${FILENAME}"
         done
